@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Subject Attendance Calculator</title>
+    <meta name="description" content="Calculate and track your student attendance with an 80% minimum requirement.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body id="app-body">
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+    
+    <main class="container">
+        <header>
+            <h1>Attendance Calculator</h1>
+            <p>Enter your classes for a single subject below.</p>
+        </header>
+
+        <section class="card glass">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="conducted">Total Classes Conducted</label>
+                    <input type="number" id="conducted" min="0" placeholder="e.g. 50">
+                </div>
+                
+                <div class="input-group">
+                    <label for="attended">Classes Attended</label>
+                    <input type="number" id="attended" min="0" placeholder="e.g. 42">
+                </div>
+            </div>
+
+            <div id="results-area" class="results-area">
+                <div class="percentage-display">
+                    <svg class="progress-ring" width="160" height="160">
+                        <circle class="progress-ring__circle bg" stroke="var(--border-color)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                        <circle id="progress-circle" class="progress-ring__circle fg" stroke="var(--accent-color)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                    </svg>
+                    <div class="percentage-text">
+                        <span id="percentage-value">0</span><span class="percent-symbol">%</span>
+                    </div>
+                </div>
+                
+                <h2 id="status-message" class="status-message">Awaiting Input...</h2>
+                
+                <div id="warning-signboard" class="warning-signboard hidden">
+                    <div class="signboard-content">
+                        <div class="signboard-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="50,15 90,85 10,85" fill="#dc2626" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+                                <rect x="46" y="38" width="8" height="22" fill="#ffffff" rx="4"/>
+                                <circle cx="50" cy="72" r="5" fill="#ffffff" />
+                            </svg>
+                        </div>
+                        <h3>LOW ATTENDANCE ALERT</h3>
+                        <p id="prediction-text">You are below the 80% mandatory requirement. Please attend the next classes consecutively to regain eligibility.</p>
+                    </div>
+                </div>
+                
+                <div id="success-signboard" class="success-signboard hidden">
+                    <div class="signboard-content">
+                        <div class="signboard-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="40" fill="#10b981" />
+                                <path d="M30 50 L45 65 L70 35" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>ELIGIBLE</h3>
+                        <p id="success-text">You meet the 80% mandatory requirement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>Enhanced by <strong>Bhargav Chinthala</strong></p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
